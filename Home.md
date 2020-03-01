@@ -4,13 +4,16 @@
 服务器:内存最好1G及以上,低于1G 会导致php无法安装等问题.
 
 # 部署
-1.配置aaPanel或宝塔
-你用aapanel或者宝塔都行 aapanel可以叫做国际版宝塔.
-你需要在 [aapanel](http://www.aapanel.com/)或者[宝塔](https://www.bt.cn/bbs/thread-19376-1-1.html) 选择你的系统获得安装方式。这里以 debian 作为系统环境进行安装。
-`wget -O install.sh http://www.aapanel.com/script/install-ubuntu_6.0_en.sh && bash install.sh`
+### 1. 配置aaPanel或宝塔
+你用aapanel或者宝塔都行 aapanel可以叫做国际版宝塔.  
+
+你需要在 [aapanel](http://www.aapanel.com/)或者[宝塔](https://www.bt.cn/bbs/thread-19376-1-1.html) 选择你的系统获得安装方式。这里以 debian 作为系统环境进行安装。  
+
+`wget -O install.sh http://www.aapanel.com/script/install-ubuntu_6.0_en.sh && bash install.sh`   
+
 安装完成后我们登陆 aaPanel 进行环境的安装。
 
-选择使用LNMP的环境安装方式勾选如下信息
+选择使用LNMP的环境安装方式勾选如下信息  
 
 ☑️ Nginx 1.17
 
@@ -18,23 +21,29 @@
 
 ☑️ PHP 7.3
 
-以上环境版本号均为最低要求，选择 编译模式(aapanel用户请自行翻译英文)! 这里原文是快速安装,但是快速安装会导致环境不稳定. 
-编译模式安装很耗时间 大约40分钟左右,请耐心等待.
-### 2.安装Redis
+以上环境版本号均为最低要求，选择 编译模式(aapanel用户请自行翻译英文)! 这里原文是快速安装,但是快速安装会导致环境不稳定.  
+ 
+编译模式安装很耗时间 大约40分钟左右,请耐心等待.   
+
+### 2.安装Redis   
+
 aaPanel(宝塔) 面板 > App Store(软件商店) > 找到PHP 7.3点击Setting(设置) > Install extentions(安装拓展) > redis 进行安装。
 
 ### 3.解除被禁止的函数
-aaPanel(宝塔) 面板 > App Store(软件商店) > 找到PHP 7.3点击Setting(设置) > Disabled functions(禁用函数) 将 putenv proc_open pcntl_alarm pcntl_signal从列表中删除。
+aaPanel(宝塔) 面板 > App Store(软件商店) > 找到PHP 7.3点击Setting(设置) > Disabled functions(禁用函数) 将 `putenv proc_open pcntl_alarm pcntl_signal`从列表中删除。   
 
-### 4.进入aaPanel(宝塔) 点击files(文件) 在wwwroot目录下创建一个文件夹为webv2b(此文件用作网站目录,名字可随意)
+### 4.进入aaPanel(宝塔) 点击files(文件) 在wwwroot目录下创建一个文件夹为webv2b(此文件用作网站目录,名字可随意)  
 
-## 安装V2Board
-通过SSH登录到服务器后访问站点路径如：cd /www/wwwroot/webv2b
+## 安装V2Board   
 
-以下命令都需要在站点目录进行执行。
+通过SSH登录到服务器后访问站点路径如：`cd /www/wwwroot/webv2b`  
 
-执行命令从 Github 克隆到当前目录。
-截止2020年03月01日 最新版本为1.1.2 如需其它版本请看v2board仓库
+以下命令都需要在站点目录进行执行。  
+
+执行命令从 Github 克隆到当前目录。  
+
+截止2020年03月01日 最新版本为1.1.2 如需其它版本请看v2board仓库  
+
 `# 1.1.2 为当前 V2Board 版本号`
 `git clone -b 1.1.2 https://github.com/v2board/v2board.git ./`
 执行命令下载 composer.phar 到当前目录。
@@ -42,9 +51,9 @@ aaPanel(宝塔) 面板 > App Store(软件商店) > 找到PHP 7.3点击Setting(�
 `wget https://getcomposer.org/download/1.9.0/composer.phar`
 执行命令进行包安装。
 
-`php composer.phar install`
+`php composer.phar install`   
 
-安装过程中报错或者无法继续安装的请分配 swap，请将报错复制黏贴到google。
+安装过程中报错或者无法继续安装的请分配 swap，请将报错复制黏贴到google。  
 
 `复制.env.example文件为.env。`
 `cp .env.example .env`
@@ -63,18 +72,28 @@ aaPanel(宝塔) 面板 > Website(网站) > Add site(添加网站)
 
 添加完成后编辑添加的站点 > URL rewrite (伪静态) 填入伪静态信息。
 
-`location /downloads {`
-`}`
+`location /downloads {`  
 
-`location / {  `
-	`try_files $uri $uri/ /index.php$is_args$query_string;  `
-`}`
-`location ~ .*\.(js|css)?$`
-`{`
-    `expires      1h;`
-    `error_log off;`
-    `access_log /dev/null; `
-`}`
+`}`   
+
+`location / {  `   
+
+	`try_files $uri $uri/ /index.php$is_args$query_string;  `  
+
+`}`   
+
+`location ~ .*\.(js|css)?$`   
+
+`{`   
+
+    `expires      1h;`  
+
+    `error_log off;`  
+
+    `access_log /dev/null; `   
+
+`}`   
+
 
 到此站点添加完成。
 
@@ -87,7 +106,8 @@ aaPanel(宝塔) 面板 > Website(网站) > Add site(添加网站)
 `DB_PASSWORD=数据库密码`
 `保存后请重新给予目录权限`
 
-`# webv2b 请更改为你自己的网站目录且路径必须存在`
+`# webv2b 请更改为你自己的网站目录且路径必须存在`  
+
 ``chown -R www ../webv2b``
 
 执行命令进行面板的安装。
@@ -101,10 +121,14 @@ aaPanel(宝塔) 面板 > Cron(计划任务)。
 
 `# webv2b 请更改为你的网站目录且路径必须存在`
 `aapanel:`
-`Type of Task：Shell Script`
-`Name of Task：v2board`
-`Period：N Minutes 1 Minute  (执行周期: N分钟  1分钟)`
-`Script content(脚本内容)：php /www/wwwroot/webv2b/artisan schedule:run`
+`Type of Task：Shell Script`  
+
+`Name of Task：v2board`  
+
+`Period：N Minutes 1 Minute  (执行周期: N分钟  1分钟)`  
+
+`Script content(脚本内容)：php /www/wwwroot/webv2b/artisan schedule:run`  
+
 
 根据上述信息添加每1分钟执行一次的定时任务。
 
