@@ -9,7 +9,7 @@
 
 你需要在 [aapanel](http://www.aapanel.com/)或者[宝塔](https://www.bt.cn/bbs/thread-19376-1-1.html) 选择你的系统获得安装方式。这里以 debian 作为系统环境进行安装。  
 
-`wget -O install.sh http://www.aapanel.com/script/install-ubuntu_6.0_en.sh && bash install.sh`   
+       `wget -O install.sh http://www.aapanel.com/script/install-ubuntu_6.0_en.sh && bash install.sh  ` 
 
 安装完成后我们登陆 aaPanel 进行环境的安装。
 
