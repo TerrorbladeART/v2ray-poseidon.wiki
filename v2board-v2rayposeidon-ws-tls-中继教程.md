@@ -65,12 +65,15 @@ $ tail -f /access.log /error.log
 
 大多数都是使用端口转发, 比较贴合实际,也比较快速方便         
 端口转发有很多,iptables brook甚至firewall 等等等这里不一一讲解, 需要的请google.    
-这里拿常见的iptables做讲解.     
-下载安装iptables        
+这里拿常见的iptables做讲解. 
+    
+下载安装iptables       
+```
 本地监听端口 : 10417(随意)   
 要转发的IP: A.B.C.E.F.myv2ray.me.in.io   
 要转发的端口: 443      
 请结合图片进行自行设置, 都是大同小异,没啥区别.   
+```
 感谢 V2P V2B V2R 还有V2啥      
 谢谢!~~  
 
