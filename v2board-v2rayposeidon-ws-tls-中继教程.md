@@ -22,7 +22,6 @@
       "poseidon": {
         "panel": "v2board",         // 这一行必须存在，且不能更改
         "nodeId": 1,                // 你的节点 ID 和 v2board 里的一致
-        "license_key": "PUT YOU LICENSE KEY HERE",      // 你获得的 v2ray-poseidon 的授权码写到这里，期待后面直接在 v2board 里配置该项内容
         "checkRate": 60,            // 每隔多长时间同步一次配置文件、用户、上报服务器信息
         "webapi": "http or https:   //YOUR V2BOARD DOMAIN",// v2board 的域名信息
         "token": "v2board token",   // v2board 和 v2ray-poseidon 的通信密钥      
