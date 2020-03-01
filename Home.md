@@ -44,9 +44,8 @@ aaPanel(宝塔) 面板 > App Store(软件商店) > 找到PHP 7.3点击Setting(�
 
 截止2020年03月01日 最新版本为1.1.2 如需其它版本请看v2board仓库  
 
-`# 1.1.2 为当前 V2Board 版本号`  
-
-`git clone -b 1.1.2 https://github.com/v2board/v2board.git ./`  
+`# 1.1.2 为当前 V2Board 版本号  
+git clone -b 1.1.2 https://github.com/v2board/v2board.git ./`
 
 执行命令下载 composer.phar 到当前目录。
 
