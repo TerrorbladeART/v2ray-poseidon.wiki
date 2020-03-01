@@ -92,7 +92,7 @@ aaPanel(宝塔) 面板 > Website(网站) > Add site(添加网站)
 
 到此站点添加完成。
 
-打开 .env 文件，修改数据库信息并保存。
+ 打开 `.env` 文件，修改数据库信息并保存。
 
     DB_HOST=数据库地址      
     DB_PORT=3306      
@@ -153,5 +153,5 @@ v. 缓存配置 php artisan config:cache
   
       rewrite {    
         to {path} {path}/ /index.php?{query}    
-      }       
-    }   
+      }        
+    }     
