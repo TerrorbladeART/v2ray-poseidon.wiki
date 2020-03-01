@@ -110,7 +110,7 @@ aaPanel(宝塔) 面板 > Website(网站) > Add site(添加网站)
 
 输入管理员账号密码，至此一切就绪，可以访问你的面板了。
 
-6.配置定时任务   
+## 6.配置定时任务   
 
 aaPanel(宝塔) 面板 > Cron(计划任务)。
 
@@ -146,11 +146,12 @@ iv. 将 .env 的 APP_DEBUG 改成 false
 
 v. 缓存配置 php artisan config:cache  
 
-9. Caddyfile  
-     domain.com {  
-      root /www/wwwroot/domain.com/public   
-      fastcgi / 127.0.0.1:9000 php`  
-      rewrite {  
-        to {path} {path}/ /index.php?{query}  
-      }  
-    }  
+9. Caddyfile    
+     domain.com {    
+      root /www/wwwroot/domain.com/public     
+      fastcgi / 127.0.0.1:9000 php   
+  
+      rewrite {    
+        to {path} {path}/ /index.php?{query}    
+      }       
+    }   
