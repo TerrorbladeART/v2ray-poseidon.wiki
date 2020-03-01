@@ -92,7 +92,7 @@ aaPanel(宝塔) 面板 > Website(网站) > Add site(添加网站)
 
 到此站点添加完成。
 
- 打开 `.env` 文件，修改数据库信息并保存。
+打开`.env`文件，修改数据库信息并保存。
 
     DB_HOST=数据库地址      
     DB_PORT=3306      
@@ -134,7 +134,7 @@ aaPanel(宝塔) 面板 > Cron(计划任务)。
 
 如何使用 supervisor 在 google 你会得到想要的答案。
 
-8. 500 | Server Error 解决办法  
+## 8. 500 | Server Error 解决办法  
 
 i. 将 .env 的 APP_DEBUG 改成 true  
 
@@ -146,12 +146,12 @@ iv. 将 .env 的 APP_DEBUG 改成 false
 
 v. 缓存配置 php artisan config:cache  
 
-9. Caddyfile    
+## 9. Caddyfile    
      domain.com {    
       root /www/wwwroot/domain.com/public     
       fastcgi / 127.0.0.1:9000 php   
   
       rewrite {    
         to {path} {path}/ /index.php?{query}    
-      }        
+          }        
     }     
